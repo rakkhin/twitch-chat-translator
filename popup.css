@@ -5,7 +5,7 @@
 body {
   width: 280px;
   margin: 0;
-  padding: 14px 16px 16px;
+  padding: 14px 16px 10px;
   font-family: "Segoe UI", Roboto, Arial, sans-serif;
   font-size: 14px;
   background: #18181b;
@@ -141,4 +141,40 @@ input[type="password"]:focus {
 
 .switch-row span {
   flex: 1;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+.coffee-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #ffcc00;
+  font-size: 11px;
+  text-decoration: none;
+  opacity: 0.85;
+  transition: color 0.15s ease, opacity 0.15s ease;
+}
+
+.coffee-link span {
+  color: #efeff1;
+}
+
+.coffee-link:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.coffee-link:hover span {
+  color: #ff9800;
+}
+
+.coffee-link svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
 }
