@@ -24,7 +24,13 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 
 # Files that go into the package (dev files — README, ICONS.md, build.py, store/,
 # docs/, .git — are not included).
-JS_FILES = ["background.js", "content.js", "i18n.js", "popup.js"]
+JS_FILES = [
+    "ai-shared.js",
+    "background.js",
+    "content.js",
+    "i18n.js",
+    "popup.js",
+]
 CSS_FILES = ["content.css", "popup.css"]
 HTML_FILES = ["popup.html"]
 COPY_FILES = ["manifest.json"]
