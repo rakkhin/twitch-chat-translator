@@ -1,9 +1,23 @@
-# OS / editor
-Thumbs.db
-.DS_Store
+# Packaged extension and signing key
+*.crx
+*.zip
+*.pem
+
+# Node tooling, if added later
+node_modules/
+npm-debug.log*
+
+# Local secrets and logs
+.env
+.env.*
 *.log
+
+# Editors
 .vscode/
 .idea/
+*.swp
+*~
 
-# Архивы сборки расширения
-*.zip
+# OS files
+.DS_Store
+Thumbs.db
