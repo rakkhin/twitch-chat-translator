@@ -4,3 +4,17 @@
   margin-right: 4px;
   vertical-align: middle;
 }
+.tct-tooltip {
+  position: fixed;
+  z-index: 2147483647;
+  max-width: 300px;
+  padding: 4px 8px;
+  background: #0e0e10;
+  color: #efeff1;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}

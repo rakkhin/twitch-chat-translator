@@ -133,16 +133,34 @@ function init() {
             if (translated.trim() === original.trim()) return;
             targets[0].textContent = translated;
             for (let i = 1; i < targets.length; i++) targets[i].textContent = "";
-            targets[0].before(createMarker());
+            targets[0].dataset.tctOriginal = original;
+            targets[0].before(createMarker(original));
         }));
     }
-    function createMarker() {
+    function createMarker(original) {
         const img = document.createElement("img");
         img.className = "tct-marker";
+        img.dataset.tctOriginal = original;
         img.src = chrome.runtime.getURL("icons/icon16.png");
         img.alt = "";
         return img;
     }
+    // Own tooltip: the native title tooltip has a fixed ~1s delay.
+    const tooltip = document.createElement("div");
+    tooltip.className = "tct-tooltip";
+    document.addEventListener("mouseover", e => {
+        const el = e.target.closest && e.target.closest("[data-tct-original]");
+        if (!el) {
+            tooltip.remove();
+            return;
+        }
+        tooltip.textContent = el.dataset.tctOriginal;
+        document.body.appendChild(tooltip);
+        const r = el.getBoundingClientRect();
+        const above = r.top - tooltip.offsetHeight - 4;
+        tooltip.style.left = Math.max(4, Math.min(r.left, window.innerWidth - tooltip.offsetWidth - 4)) + "px";
+        tooltip.style.top = (above >= 4 ? above : r.bottom + 4) + "px";
+    });
     function scan(root) {
         if (!settings.enabled || !root || !root.querySelectorAll) return;
         root.querySelectorAll(MESSAGE_SELECTOR).forEach(processMessage);
