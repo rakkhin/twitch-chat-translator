@@ -177,7 +177,8 @@ function init() {
     }
     setInterval(() => {
         attach();
-        if (attachedContainer && attachedContainer.isConnected) scan(attachedContainer);
+        // Whole document, not just the chat container: the thread panel lives outside it.
+        scan(document);
     }, 1500);
     attach();
     const INPUT_SELECTOR = [ '[data-a-target="chat-input"]', ".chat-wysiwyg-input__editor", 'div[data-slate-editor="true"]', ".chat-input textarea", ".seventv-chat-input" ].join(",");
