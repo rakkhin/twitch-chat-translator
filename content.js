@@ -321,6 +321,16 @@ function init() {
     document.addEventListener("keydown", e => {
         if (programmaticSend) return;
         if (!settings.enabled) return;
+        // Alt+Enter: send the text as typed, without translating.
+        if (e.key === "Enter" && e.altKey && !e.ctrlKey && !e.shiftKey && !e.metaKey && !e.isComposing) {
+            const raw = findEditableFrom(e.target);
+            if (raw && readInput(raw).trim()) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                sendMessage(raw);
+            }
+            return;
+        }
         if (e.key !== "Enter" || e.shiftKey || e.altKey || e.metaKey || e.isComposing) {
             return;
         }

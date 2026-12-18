@@ -19,6 +19,7 @@ service: Ollama or any OpenAI-compatible API.
   - **Ctrl + Enter** in the input box translates the text in place without sending it, so you
     can review it and send it yourself (the reliable mode).
   - The "Auto-translate my messages on Enter" toggle translates and sends in one step.
+  - **Alt + Enter** sends the message exactly as typed, without translating it.
   - "My message language": "Auto (chat language)" or an explicit language.
   - If a translation fails, the message is not sent and stays in the box with a red outline.
 - Four translation services:
