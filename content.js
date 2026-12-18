@@ -276,12 +276,21 @@ function init() {
         const text = readInput(input).trim();
         if (!text || text.startsWith("/") || !/\p{L}/u.test(text)) return false;
         requestTranslation(text, target).then(resp => {
-            const out = resp && resp.ok && resp.text ? resp.text : text;
-            setInputText(input, out).then(() => {
+            if (!resp || !resp.ok || !resp.text) {
+                // Never send an untranslated message: leave the text in the box and flag the failure.
+                console.warn("[Twitch Chat Translator] outgoing translation failed, message not sent:", resp && resp.error);
+                flagFailure(input);
+                return;
+            }
+            setInputText(input, resp.text).then(() => {
                 if (send) setTimeout(() => sendMessage(input), 120);
             });
         });
         return true;
+    }
+    function flagFailure(input) {
+        input.style.outline = "2px solid #ff4d4d";
+        setTimeout(() => input.style.outline = "", 2000);
     }
     document.addEventListener("keydown", e => {
         if (programmaticSend) return;
