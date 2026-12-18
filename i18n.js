@@ -41,7 +41,7 @@
             aiBaseUrl: "Base URL",
             aiModel: "Model",
             aiKeepAlive: "Keep model loaded",
-            aiPrompt: "Prompt (<code>{{target}}</code> = translation language)",
+            aiPrompt: "Prompt (<code>{{target}}</code> = translation language; <code>{{text}}</code> = send all as one user message)",
             aiParams: "Model parameters (JSON)",
             aiTest: "Test connection",
             aiTesting: "Testing…",

@@ -20,7 +20,10 @@ Pick **Service → AI model**, then set:
 - **Model**, optional **API key** (sent as `Authorization: Bearer`).
 - **Translation language**: the existing "Translate to" selector; the prompt
   placeholder `{{target}}` becomes its English name (e.g. `Polish`).
-- **Prompt**: system prompt, editable.
+- **Prompt**: editable. By default it is sent as the system message and the chat text as the
+  user message. If it contains `{{text}}`, the whole prompt is sent as one user message with the
+  chat text substituted in and no system message, which is what models like Hy-MT3 expect, e.g.
+  `Translate the following text into {{target}}. Note that you should only output the translated result without any additional explanation:{{text}}`
 - **Parameters (JSON)**, e.g.
   `{"temperature":0.7,"top_p":0.6,"top_k":20,"repetition_penalty":1.05,"max_tokens":4096}`.
   OpenAI mode sends them as top-level body fields. Ollama mode puts them in

@@ -149,9 +149,15 @@ async function translateAi(text, target, key, ai) {
     const base = (cfg.aiBaseUrl || self.TCT_AI_BASE_URLS[cfg.aiApi]).replace(/\/+$/, "");
     const params = self.TCT_parseAiParams(cfg.aiParams);
     const prompt = cfg.aiPrompt.trim() || self.TCT_AI_DEFAULTS.aiPrompt;
-    const messages = [ {
+    const instruction = prompt.split("{{target}}").join(LANG_EN[target] || target);
+    // {{text}} in the prompt = single user message (for models trained without a system prompt).
+    // Substituted last so placeholders inside the chat text are left alone.
+    const messages = instruction.includes("{{text}}") ? [ {
+        role: "user",
+        content: instruction.split("{{text}}").join(text)
+    } ] : [ {
         role: "system",
-        content: prompt.split("{{target}}").join(LANG_EN[target] || target)
+        content: instruction
     }, {
         role: "user",
         content: text
