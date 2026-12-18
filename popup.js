@@ -42,6 +42,8 @@ const els = {
     aiApi: document.getElementById("aiApi"),
     aiBaseUrl: document.getElementById("aiBaseUrl"),
     aiModel: document.getElementById("aiModel"),
+    aiKeepAlive: document.getElementById("aiKeepAlive"),
+    aiKeepAliveRow: document.getElementById("aiKeepAliveRow"),
     aiPrompt: document.getElementById("aiPrompt"),
     aiParams: document.getElementById("aiParams"),
     aiParamsError: document.getElementById("aiParamsError"),
@@ -89,6 +91,11 @@ function updateProviderVisibility() {
     els.aiSection.hidden = els.provider.value !== "ai";
 }
 
+// keep_alive is an Ollama-only option.
+function updateOllamaOnlyVisibility() {
+    els.aiKeepAliveRow.hidden = els.aiApi.value !== "ollama";
+}
+
 function updateBaseUrlPlaceholder() {
     els.aiBaseUrl.placeholder = self.TCT_AI_BASE_URLS[els.aiApi.value];
 }
@@ -98,6 +105,7 @@ function aiFromForm() {
         aiApi: els.aiApi.value,
         aiBaseUrl: els.aiBaseUrl.value.trim(),
         aiModel: els.aiModel.value.trim(),
+        aiKeepAlive: els.aiKeepAlive.value.trim(),
         aiPrompt: els.aiPrompt.value,
         aiParams: els.aiParams.value
     };
@@ -185,9 +193,11 @@ chrome.storage.sync.get(DEFAULTS, s => {
     els.aiApi.value = s.aiApi;
     els.aiBaseUrl.value = s.aiBaseUrl;
     els.aiModel.value = s.aiModel;
+    els.aiKeepAlive.value = s.aiKeepAlive;
     els.aiPrompt.value = s.aiPrompt;
     els.aiParams.value = s.aiParams;
     updateBaseUrlPlaceholder();
+    updateOllamaOnlyVisibility();
     updateProviderVisibility();
     applyI18n();
 });
@@ -223,6 +233,7 @@ els.provider.addEventListener("change", () => {
 
 els.aiApi.addEventListener("change", () => {
     updateBaseUrlPlaceholder();
+    updateOllamaOnlyVisibility();
     save();
 });
 
@@ -234,7 +245,7 @@ function saveSoon() {
     saveTimer = setTimeout(save, 300);
 }
 
-for (const el of [ els.aiBaseUrl, els.aiModel, els.aiPrompt, els.aiParams ]) {
+for (const el of [ els.aiBaseUrl, els.aiModel, els.aiKeepAlive, els.aiPrompt, els.aiParams ]) {
     el.addEventListener("input", saveSoon);
     el.addEventListener("change", save);
 }

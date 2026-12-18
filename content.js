@@ -52,6 +52,7 @@ function init() {
                     aiApi: settings.aiApi,
                     aiBaseUrl: settings.aiBaseUrl,
                     aiModel: settings.aiModel,
+                    aiKeepAlive: settings.aiKeepAlive,
                     aiPrompt: settings.aiPrompt,
                     aiParams: settings.aiParams
                 }

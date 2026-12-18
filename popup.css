@@ -81,7 +81,8 @@ select {
 #apiKey,
 #aiApi,
 #aiBaseUrl,
-#aiModel {
+#aiModel,
+#aiKeepAlive {
   width: 150px;
   min-width: 0;
   box-sizing: border-box;

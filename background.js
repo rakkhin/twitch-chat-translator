@@ -107,7 +107,14 @@ const OLLAMA_OPTION_ALIASES = {
 
 const OLLAMA_TOP_LEVEL = [ "think", "keep_alive", "format" ];
 
-function buildOllamaBody(model, messages, params) {
+// Ollama wants "30m"-style durations as strings and bare seconds (or -1) as numbers.
+function parseKeepAlive(raw) {
+    const v = (raw || "").trim();
+    if (!v) return undefined;
+    return /^-?\d+$/.test(v) ? Number(v) : v;
+}
+
+function buildOllamaBody(model, messages, params, keepAlive) {
     const body = {
         model: model,
         messages: messages,
@@ -115,6 +122,7 @@ function buildOllamaBody(model, messages, params) {
         think: false,
         options: {}
     };
+    if (keepAlive !== undefined) body.keep_alive = keepAlive;
     for (const [k, v] of Object.entries(params)) {
         if (OLLAMA_TOP_LEVEL.includes(k)) body[k] = v; else body.options[OLLAMA_OPTION_ALIASES[k] || k] = v;
     }
@@ -156,7 +164,7 @@ async function translateAi(text, target, key, ai) {
     const res = await fetch(base + (isOllama ? "/api/chat" : "/chat/completions"), {
         method: "POST",
         headers: headers,
-        body: JSON.stringify(isOllama ? buildOllamaBody(cfg.aiModel, messages, params) : {
+        body: JSON.stringify(isOllama ? buildOllamaBody(cfg.aiModel, messages, params, parseKeepAlive(cfg.aiKeepAlive)) : {
             ...openAiThinkingOff(base),
             ...params,
             model: cfg.aiModel,

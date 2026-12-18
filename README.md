@@ -14,6 +14,9 @@ Pick **Service → AI model**, then set:
 - **API**: `Ollama` (`/api/chat`) or `OpenAI-compatible` (`/chat/completions`).
 - **Base URL**: empty = `http://localhost:11434` (Ollama) or `https://api.openai.com/v1`.
   Chrome asks for access to non-localhost hosts when you change this field.
+- **Keep model loaded** (Ollama only, default `1h`): sent as `keep_alive`, overriding the
+  server default of 5 minutes. Accepts `30m`, `24h`, seconds, `-1` (never unload); empty = server default.
+  A `keep_alive` in the parameters JSON takes precedence.
 - **Model**, optional **API key** (sent as `Authorization: Bearer`).
 - **Translation language**: the existing "Translate to" selector; the prompt
   placeholder `{{target}}` becomes its English name (e.g. `Polish`).

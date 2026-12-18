@@ -40,6 +40,7 @@
             aiApi: "API",
             aiBaseUrl: "Base URL",
             aiModel: "Model",
+            aiKeepAlive: "Keep model loaded",
             aiPrompt: "Prompt (<code>{{target}}</code> = translation language)",
             aiParams: "Model parameters (JSON)",
             aiTest: "Test connection",

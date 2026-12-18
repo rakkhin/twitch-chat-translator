@@ -118,6 +118,11 @@
         <input type="text" id="aiModel" spellcheck="false" />
       </label>
 
+      <label class="row" id="aiKeepAliveRow">
+        <span data-i18n="aiKeepAlive">Keep model loaded</span>
+        <input type="text" id="aiKeepAlive" spellcheck="false" placeholder="1h" />
+      </label>
+
       <label class="row column">
         <span data-i18n-html="aiPrompt">Prompt (<code>{{target}}</code> = translation language)</span>
         <textarea id="aiPrompt" rows="6" spellcheck="false"></textarea>
