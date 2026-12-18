@@ -1,1 +1,6 @@
-
+.tct-marker {
+  width: 16px;
+  height: 16px;
+  margin-right: 4px;
+  vertical-align: middle;
+}

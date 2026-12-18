@@ -133,7 +133,15 @@ function init() {
             if (translated.trim() === original.trim()) return;
             targets[0].textContent = translated;
             for (let i = 1; i < targets.length; i++) targets[i].textContent = "";
+            targets[0].before(createMarker());
         }));
+    }
+    function createMarker() {
+        const img = document.createElement("img");
+        img.className = "tct-marker";
+        img.src = chrome.runtime.getURL("icons/icon16.png");
+        img.alt = "";
+        return img;
     }
     function scan(root) {
         if (!settings.enabled || !root || !root.querySelectorAll) return;
