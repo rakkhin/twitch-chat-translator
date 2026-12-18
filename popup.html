@@ -18,7 +18,7 @@
       </select>
     </label>
 
-    <!-- Зона 1: перевод входящего текста чата -->
+    
     <section class="zone zone--incoming">
       <h2 class="zone-title" data-i18n="sectionIncoming">Chat text translation</h2>
 
@@ -48,7 +48,7 @@
       <p class="detected" id="detected">Chat language: not detected</p>
     </section>
 
-    <!-- Зона 2: перевод моих исходящих сообщений -->
+    
     <section class="zone zone--outgoing">
       <h2 class="zone-title" data-i18n="sectionOutgoing">My messages translation</h2>
 
@@ -88,6 +88,7 @@
         <option value="google_free" data-i18n="providerGoogleFree">Google (no key)</option>
         <option value="google_api" data-i18n="providerGoogleApi">Google Cloud (key)</option>
         <option value="deepl" data-i18n="providerDeepl">DeepL (key)</option>
+        <option value="ai" data-i18n="providerAi">AI model (Ollama / OpenAI API)</option>
       </select>
     </label>
 
@@ -95,6 +96,42 @@
       <span data-i18n="apiKey">API key</span>
       <input type="password" id="apiKey" placeholder="Paste the key" data-i18n-placeholder="apiKeyPlaceholder" />
     </label>
+
+    <section class="zone zone--ai" id="aiSection" hidden>
+      <h2 class="zone-title" data-i18n="sectionAi">AI model</h2>
+
+      <label class="row">
+        <span data-i18n="aiApi">API</span>
+        <select id="aiApi">
+          <option value="ollama">Ollama</option>
+          <option value="openai">OpenAI-compatible</option>
+        </select>
+      </label>
+
+      <label class="row">
+        <span data-i18n="aiBaseUrl">Base URL</span>
+        <input type="text" id="aiBaseUrl" spellcheck="false" />
+      </label>
+
+      <label class="row">
+        <span data-i18n="aiModel">Model</span>
+        <input type="text" id="aiModel" spellcheck="false" />
+      </label>
+
+      <label class="row column">
+        <span data-i18n-html="aiPrompt">Prompt (<code>{{target}}</code> = translation language)</span>
+        <textarea id="aiPrompt" rows="6" spellcheck="false"></textarea>
+      </label>
+
+      <label class="row column">
+        <span data-i18n="aiParams">Model parameters (JSON)</span>
+        <textarea id="aiParams" rows="4" spellcheck="false"></textarea>
+      </label>
+      <p class="error" id="aiParamsError"></p>
+
+      <button type="button" id="aiTest" data-i18n="aiTest">Test connection</button>
+      <p class="hint" id="aiTestResult" hidden></p>
+    </section>
 
     <p class="status" id="status"></p>
 
@@ -118,5 +155,6 @@
     </footer>
   </body>
   <script src="i18n.js"></script>
+  <script src="ai-shared.js"></script>
   <script src="popup.js"></script>
 </html>

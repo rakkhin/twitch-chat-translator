@@ -1,7 +1,7 @@
 {
-  "manifest_version": 3,
+"manifest_version": 3,
   "name": "__MSG_appName__",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "description": "__MSG_appDesc__",
   "default_locale": "en",
   "permissions": ["storage"],
@@ -10,7 +10,13 @@
     "https://translation.googleapis.com/*",
     "https://api.deepl.com/*",
     "https://api-free.deepl.com/*",
-    "https://*.twitch.tv/*"
+    "https://*.twitch.tv/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
   ],
   "background": {
     "service_worker": "background.js"
@@ -32,7 +38,7 @@
   "content_scripts": [
     {
       "matches": ["https://*.twitch.tv/*"],
-      "js": ["content.js"],
+      "js": ["ai-shared.js", "content.js"],
       "css": ["content.css"],
       "run_at": "document_idle"
     }

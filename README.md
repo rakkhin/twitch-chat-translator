@@ -1,74 +1,38 @@
-# Twitch Chat Translator
+# Twitch Chat Translator (with AI model support)
 
-Расширение для Chrome (Manifest V3), которое переводит сообщения чата Twitch
-**в реальном времени**. Текст сообщения заменяется переводом — переведённое
-сообщение визуально не отличается от обычного.
+Fork of the Chrome Web Store extension `hnejllgdfedlakjhhpobachhgagfbggh`.
+Adds an **AI model** translation service: Ollama or any OpenAI-compatible API.
 
-## Возможности
+## Install
 
-- Перевод новых сообщений чата на лету через `MutationObserver`.
-- Замена текста сообщения переводом без каких-либо визуальных пометок.
-- **Автоопределение языка чата** по входящим сообщениям; язык чата показывается
-  в попапе.
-- **Перевод исходящих сообщений**:
-  - **Ctrl + Enter** в поле ввода — перевести текст прямо в поле (без отправки),
-    проверить и отправить вручную (надёжный режим).
-  - Тумблер «Авто-перевод при Enter» — переводить и сразу отправлять.
-  - «Язык моих сообщений»: «Авто (язык чата)» или явный язык.
-- Три сервиса перевода:
-  - **Google (без ключа)** — бесплатный неофициальный endpoint, по умолчанию.
-  - **Google Cloud Translation** — официальный API (нужен ключ).
-  - **DeepL** — API (нужен ключ; free-ключи оканчиваются на `:fx`).
-- Выбор языка перевода (по умолчанию русский).
-- **Локализованный интерфейс** на 12 языках (en, ru, uk, es, de, fr, pt, pl,
-  tr, zh, ja, ko; основной/фолбэк — английский). По умолчанию язык интерфейса
-  выбирается по языку браузера, но его можно переключить вручную в попапе.
-- **Локализованные название и описание в магазине** (`_locales/` + `chrome.i18n`)
-  на те же 12 языков — отображаются по языку браузера в Chrome Web Store и в
-  `chrome://extensions`.
-- Кеш переводов (LRU) — повторяющиеся сообщения не переводятся заново.
-- Ограничение параллельных запросов, корректная работа при смене канала (SPA).
-- **Совместимость с 7TV**: поддерживается как нативный чат Twitch, так и
-  «new chat» расширения 7TV. Заменяется только текст; эмоуты, упоминания и
-  ссылки 7TV остаются нетронутыми.
+`chrome://extensions` → Developer mode → Load unpacked → pick this folder.
 
-## Установка (режим разработчика)
+## AI model setup
 
-1. Откройте `chrome://extensions`.
-2. Включите **Режим разработчика** (Developer mode) в правом верхнем углу.
-3. Нажмите **Загрузить распакованное расширение** (Load unpacked).
-4. Выберите папку `C:\Work\twitch_translator`.
-5. Откройте любой канал на `https://www.twitch.tv/` — сообщения чата начнут
-   переводиться. Настройки — по клику на иконку расширения.
+Pick **Service → AI model**, then set:
 
-## Настройки (popup)
+- **API**: `Ollama` (`/api/chat`) or `OpenAI-compatible` (`/chat/completions`).
+- **Base URL**: empty = `http://localhost:11434` (Ollama) or `https://api.openai.com/v1`.
+  Chrome asks for access to non-localhost hosts when you change this field.
+- **Model**, optional **API key** (sent as `Authorization: Bearer`).
+- **Translation language**: the existing "Translate to" selector; the prompt
+  placeholder `{{target}}` becomes its English name (e.g. `Polish`).
+- **Prompt**: system prompt, editable.
+- **Parameters (JSON)**, e.g.
+  `{"temperature":0.7,"top_p":0.6,"top_k":20,"repetition_penalty":1.05,"max_tokens":4096}`.
+  OpenAI mode sends them as top-level body fields. Ollama mode puts them in
+  `options`, renaming `max_tokens`→`num_predict` and `repetition_penalty`→`repeat_penalty`;
+  `think`, `keep_alive`, `format` stay top-level.
 
-- **Язык интерфейса** — «Авто (браузер)» или явный выбор из 10 языков.
-- **Включить перевод** — глобальный тумблер.
-- **Язык перевода** — целевой язык.
-- **Сервис** — выбор провайдера. Для Google Cloud / DeepL появится поле для
-  API-ключа (хранится в `chrome.storage.sync`).
+Thinking is disabled by default: Ollama requests send `"think": false`, other
+OpenAI-compatible servers get `"chat_template_kwargs": {"enable_thinking": false}`
+(not sent to `api.openai.com`, which rejects unknown fields). Put `think` or
+`chat_template_kwargs` in the parameters JSON to override.
 
-## Структура
+Use **Test connection** to check the setup.
 
-| Файл            | Назначение                                                   |
-| --------------- | ------------------------------------------------------------ |
-| `manifest.json` | Манифест MV3, разрешения, регистрация скриптов.              |
-| `background.js` | Service worker: запросы к API перевода + LRU-кеш.            |
-| `content.js`    | Наблюдение за чатом и замена текста сообщений.               |
-| `content.css`   | Подсветка переведённых сообщений.                            |
-| `popup.html/js/css` | Окно настроек.                                          |
-| `i18n.js`       | Словарь локализации интерфейса (12 языков) и хелперы.        |
-| `_locales/`     | Локализация названия и описания для магазина (`chrome.i18n`).|
-| `icons/`        | Иконки 16/48/128 px.                                         |
+## Ollama note
 
-## Примечания
+Ollama rejects browser-extension origins by default (HTTP 403). Start it with:
 
-- Бесплатный endpoint Google не имеет гарантий и может ограничивать частоту
-  запросов при очень активном чате. Для стабильности используйте ключ DeepL
-  или Google Cloud.
-- Селекторы DOM Twitch и 7TV иногда меняются. Если перевод перестал работать,
-  обновите селекторы в `content.js` (`MESSAGE_SELECTOR`, `BODY_SELECTOR`,
-  `TEXT_FRAGMENT_SELECTOR`, `CONTAINER_SELECTORS`). Текущие 7TV-классы:
-  `.seventv-chat-list`, `.seventv-user-message`, `.seventv-chat-message-body`,
-  `.text-token`.
+    OLLAMA_ORIGINS="chrome-extension://*" ollama serve

@@ -1,7 +1,6 @@
 :root {
   color-scheme: dark;
 }
-
 body {
   width: 280px;
   margin: 0;
@@ -11,14 +10,12 @@ body {
   background: #18181b;
   color: #efeff1;
 }
-
 header h1 {
   font-size: 15px;
   margin: 0 0 12px;
   color: #bf94ff;
 }
 
-/* Цветовые зоны: «Перевод текста чата» и «Перевод моих сообщений». */
 .zone {
   margin: 0 0 14px;
   padding: 10px 12px 4px;
@@ -26,21 +23,17 @@ header h1 {
   border: 1px solid transparent;
   border-left-width: 3px;
 }
-
 .zone--incoming {
   background: #221c33;
   border-color: #9147ff;
 }
-
 .zone--outgoing {
   background: #15302a;
   border-color: #00c389;
 }
-
 .zone > :last-child {
   margin-bottom: 8px;
 }
-
 .zone-title {
   margin: 0 0 10px;
   font-size: 12px;
@@ -48,15 +41,12 @@ header h1 {
   text-transform: uppercase;
   letter-spacing: 0.4px;
 }
-
 .zone--incoming .zone-title {
   color: #bf94ff;
 }
-
 .zone--outgoing .zone-title {
   color: #4fe0b5;
 }
-
 .row {
   display: flex;
   align-items: center;
@@ -64,18 +54,17 @@ header h1 {
   gap: 10px;
   margin-bottom: 12px;
 }
-
 .row.column {
   flex-direction: column;
   align-items: stretch;
 }
-
 .row.column span {
   margin-bottom: 6px;
 }
-
 select,
-input[type="password"] {
+input[type="password"],
+input[type="text"],
+textarea {
   background: #2a2a2e;
   color: #efeff1;
   border: 1px solid #3a3a3d;
@@ -84,40 +73,38 @@ input[type="password"] {
   font-size: 13px;
   outline: none;
 }
-
 select {
   min-width: 130px;
 }
 
-/* Сервис и поле API-ключа — одинаковой ширины. */
 #provider,
-#apiKey {
+#apiKey,
+#aiApi,
+#aiBaseUrl,
+#aiModel {
   width: 150px;
   min-width: 0;
   box-sizing: border-box;
 }
-
 #keyRow span {
   flex: 1;
 }
-
 select:focus,
-input[type="password"]:focus {
+input[type="password"]:focus,
+input[type="text"]:focus,
+textarea:focus {
   border-color: #9147ff;
 }
-
 .switch-row input {
   width: 18px;
   height: 18px;
   accent-color: #9147ff;
 }
-
 .detected {
   margin: -4px 0 12px;
   font-size: 12px;
   color: #adadb8;
 }
-
 .hint {
   margin: 0 0 10px;
   padding: 8px 10px;
@@ -127,28 +114,23 @@ input[type="password"]:focus {
   background: #232329;
   border-radius: 6px;
 }
-
 .hint b {
   color: #bf94ff;
 }
-
 .status {
   min-height: 16px;
   margin: 4px 0 0;
   font-size: 12px;
   color: #00c389;
 }
-
 .switch-row span {
   flex: 1;
 }
-
 .footer {
   display: flex;
   justify-content: flex-end;
   margin-top: 4px;
 }
-
 .coffee-link {
   display: inline-flex;
   align-items: center;
@@ -159,22 +141,61 @@ input[type="password"]:focus {
   opacity: 0.85;
   transition: color 0.15s ease, opacity 0.15s ease;
 }
-
 .coffee-link span {
   color: #efeff1;
 }
-
 .coffee-link:hover {
   opacity: 1;
   text-decoration: underline;
 }
-
 .coffee-link:hover span {
   color: #ff9800;
 }
-
 .coffee-link svg {
   flex: none;
   width: 14px;
   height: 14px;
+}
+
+.zone--ai {
+  background: #2b2415;
+  border-left-color: #f5a524;
+}
+.zone--ai .zone-title {
+  color: #f5a524;
+}
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+}
+.error {
+  min-height: 0;
+  margin: -6px 0 10px;
+  font-size: 12px;
+  color: #ff6b6b;
+}
+.error:empty {
+  display: none;
+}
+#aiTest {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 6px 8px;
+  background: #9147ff;
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+#aiTest:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+#aiTestResult {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
