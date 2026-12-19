@@ -20,6 +20,7 @@
             sectionOutgoing: "My messages translation",
             enableTranslation: "Enable translation",
             autoTranslateOutgoing: "Auto-translate my messages on Enter",
+            debugLog: "Debug logging (browser console)",
             myMessagesLang: "Translate to",
             autoChatLang: "Auto (chat language)",
             uiLang: "Interface language",

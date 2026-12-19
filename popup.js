@@ -4,6 +4,7 @@ const DEFAULTS = {
     provider: "google_free",
     apiKey: "",
     translateOutgoing: true,
+    debugLog: false,
     outgoingTarget: "auto",
     uiLang: "auto",
     ...self.TCT_AI_DEFAULTS
@@ -15,6 +16,7 @@ const els = {
     uiLang: document.getElementById("uiLang"),
     enabled: document.getElementById("enabled"),
     translateOutgoing: document.getElementById("translateOutgoing"),
+    debugLog: document.getElementById("debugLog"),
     outgoingTarget: document.getElementById("outgoingTarget"),
     target: document.getElementById("target"),
     provider: document.getElementById("provider"),
@@ -141,6 +143,7 @@ function save() {
         uiLang: els.uiLang.value,
         enabled: els.enabled.checked,
         translateOutgoing: els.translateOutgoing.checked,
+        debugLog: els.debugLog.checked,
         outgoingTarget: els.outgoingTarget.value,
         target: els.target.value,
         provider: els.provider.value,
@@ -170,6 +173,7 @@ chrome.storage.sync.get(DEFAULTS, s => {
     uiLang = I18N.resolveLang(s.uiLang);
     els.enabled.checked = s.enabled;
     els.translateOutgoing.checked = s.translateOutgoing;
+    els.debugLog.checked = s.debugLog;
     els.outgoingTarget.value = s.outgoingTarget;
     els.target.value = s.target;
     els.provider.value = s.provider;
@@ -205,6 +209,8 @@ els.uiLang.addEventListener("change", () => {
 els.enabled.addEventListener("change", save);
 
 els.translateOutgoing.addEventListener("change", save);
+
+els.debugLog.addEventListener("change", save);
 
 els.outgoingTarget.addEventListener("change", save);
 

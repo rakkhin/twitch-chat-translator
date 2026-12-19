@@ -12,6 +12,7 @@ function init() {
         apiKey: "",
         skipShort: true,
         translateOutgoing: true,
+        debugLog: false,
         outgoingTarget: "auto",
         ...self.TCT_AI_DEFAULTS
     };
@@ -103,6 +104,9 @@ function init() {
             });
         } catch (e) {}
     }
+    function debug(...args) {
+        if (settings.debugLog) console.debug("[Twitch Chat Translator]", ...args);
+    }
     function processMessage(msgEl) {
         if (!msgEl || msgEl.nodeType !== 1) return;
         // Some chat renderers (e.g. FrankerFaceZ) have no body wrapper; use the message itself.
@@ -115,22 +119,24 @@ function init() {
             if (body.children.length === 0 && body.textContent.trim()) {
                 targets = [ body ];
             } else {
+                debug("skipped: no text element matched", body.textContent.trim().slice(0, 80));
                 return;
             }
         }
         const original = targets.map(el => el.textContent).join("").trim();
-        if (!original) return;
-        if (settings.skipShort && original.length < 2) return;
-        if (!/\p{L}/u.test(original)) return;
+        if (!original) return debug("skipped: empty text");
+        if (settings.skipShort && original.length < 2) return debug("skipped: too short", original);
+        if (!/\p{L}/u.test(original)) return debug("skipped: no letters", original);
+        debug("queued:", original);
         enqueue(() => requestTranslation(original).then(resp => {
             if (!resp || !resp.ok) {
                 console.warn("[Twitch Chat Translator] translation failed:", resp && resp.error);
                 return;
             }
             recordLang(resp.src);
-            if (!resp.text) return;
+            if (!resp.text) return debug("skipped: empty response", original);
             const translated = resp.text;
-            if (translated.trim() === original.trim()) return;
+            if (translated.trim() === original.trim()) return debug("skipped: unchanged", original, "src:", resp.src);
             targets[0].textContent = translated;
             for (let i = 1; i < targets.length; i++) targets[i].textContent = "";
             targets[0].dataset.tctOriginal = original;
