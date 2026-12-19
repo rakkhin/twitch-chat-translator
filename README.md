@@ -68,6 +68,8 @@ Pick **Service → AI model**, then set:
 - **Keep model loaded** (Ollama only, default `1h`): sent as `keep_alive`, overriding the
   server default of 5 minutes. Accepts `30m`, `24h`, seconds, `-1` (never unload); empty = server default.
   A `keep_alive` in the parameters JSON takes precedence.
+  When the last tab that used the AI provider closes, a model on a local Ollama (`localhost` or
+  `127.0.0.1`) is unloaded right away (`keep_alive: 0`). Remote servers are never touched.
 - **Model**, optional **API key** (sent as `Authorization: Bearer`).
 - **Translation language**: the existing "Translate to" selector; the prompt
   placeholder `{{target}}` becomes its English name (e.g. `Polish`).

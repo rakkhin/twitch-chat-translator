@@ -217,10 +217,68 @@ async function translate(text, target, provider, apiKey, ai) {
     }
 }
 
-chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+// Tabs that used the AI provider, kept in session storage because the service worker restarts.
+// When the last one closes, a local Ollama model is unloaded.
+const AI_TABS_KEY = "aiTabs";
+
+const LOCAL_HOSTS = [ "localhost", "127.0.0.1" ];
+
+async function getAiTabs() {
+    const stored = await chrome.storage.session.get({
+        [AI_TABS_KEY]: []
+    });
+    return stored[AI_TABS_KEY];
+}
+
+async function markAiTab(tabId) {
+    const tabs = await getAiTabs();
+    if (!tabs.includes(tabId)) await chrome.storage.session.set({
+        [AI_TABS_KEY]: [ ...tabs, tabId ]
+    });
+}
+
+// Only a local server: a remote Ollama may be shared with other users. Hostname is compared
+// exactly, so "localhost.example.com" does not count.
+async function unloadLocalOllama() {
+    try {
+        const cfg = await chrome.storage.sync.get({
+            provider: "google_free",
+            ...self.TCT_AI_DEFAULTS
+        });
+        if (cfg.provider !== "ai" || cfg.aiApi !== "ollama" || !cfg.aiModel) return;
+        const base = (cfg.aiBaseUrl || self.TCT_AI_BASE_URLS.ollama).replace(/\/+$/, "");
+        if (!LOCAL_HOSTS.includes(new URL(base).hostname)) return;
+        const res = await fetch(base + "/api/generate", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                model: cfg.aiModel,
+                keep_alive: 0
+            })
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+    } catch (err) {
+        console.warn("[Twitch Chat Translator] could not unload the model:", err);
+    }
+}
+
+chrome.tabs.onRemoved.addListener(async tabId => {
+    const tabs = await getAiTabs();
+    if (!tabs.includes(tabId)) return;
+    const rest = tabs.filter(id => id !== tabId);
+    await chrome.storage.session.set({
+        [AI_TABS_KEY]: rest
+    });
+    if (rest.length === 0) await unloadLocalOllama();
+});
+
+chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     if (!msg || msg.type !== "translate") return false;
     const target = msg.target || "en";
     const provider = msg.provider || "google_free";
+    if (provider === "ai" && sender.tab) markAiTab(sender.tab.id).catch(err => console.warn("[Twitch Chat Translator] could not track tab:", err));
     const apiKey = msg.apiKey || "";
     const ai = msg.ai || {};
     const text = (msg.text || "").trim();
