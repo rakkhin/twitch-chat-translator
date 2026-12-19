@@ -71,6 +71,10 @@ Pick **Service → AI model**, then set:
 - **Model**, optional **API key** (sent as `Authorization: Bearer`).
 - **Translation language**: the existing "Translate to" selector; the prompt
   placeholder `{{target}}` becomes its English name (e.g. `Polish`).
+  `{{source}}` becomes the language Chrome detects in the message (e.g. `German`), or
+  `its original language` when detection is unreliable (short lines, emotes). With `{{source}}` in
+  the prompt, a message detected as already being in the target language is shown unchanged,
+  without calling the model. Small models often fail to translate when they are not told the source.
 - **Prompt**: editable. By default it is sent as the system message and the chat text as the
   user message. If it contains `{{text}}`, the whole prompt is sent as one user message with the
   chat text substituted in and no system message, which is what models like Hy-MT3 expect, e.g.

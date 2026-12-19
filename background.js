@@ -140,6 +140,20 @@ function openAiThinkingOff(base) {
     };
 }
 
+// Used for {{source}} when Chrome cannot tell the language reliably (short lines, emotes).
+const SOURCE_FALLBACK = "its original language";
+
+const LANG_NAMES = new Intl.DisplayNames([ "en" ], {
+    type: "language"
+});
+
+// Language code of the text, or null when Chrome's offline detector is not sure.
+async function detectLanguageCode(text) {
+    const res = await chrome.i18n.detectLanguage(text);
+    const code = res.isReliable && res.languages.length ? res.languages[0].language.toLowerCase().split("-")[0] : "";
+    return code && code !== "und" ? code : null;
+}
+
 async function translateAi(text, target, key, ai) {
     const cfg = {
         ...self.TCT_AI_DEFAULTS,
@@ -149,7 +163,17 @@ async function translateAi(text, target, key, ai) {
     const base = (cfg.aiBaseUrl || self.TCT_AI_BASE_URLS[cfg.aiApi]).replace(/\/+$/, "");
     const params = self.TCT_parseAiParams(cfg.aiParams);
     const prompt = cfg.aiPrompt.trim() || self.TCT_AI_DEFAULTS.aiPrompt;
-    const instruction = prompt.split("{{target}}").join(LANG_EN[target] || target);
+    // {{source}} = detected language name; text already in the target language is returned as is.
+    let source = SOURCE_FALLBACK;
+    if (prompt.includes("{{source}}")) {
+        const code = await detectLanguageCode(text);
+        if (code === target.toLowerCase().split("-")[0]) return {
+            text: text,
+            src: code
+        };
+        if (code) source = LANG_NAMES.of(code);
+    }
+    const instruction = prompt.split("{{source}}").join(source).split("{{target}}").join(LANG_EN[target] || target);
     // {{text}} in the prompt = single user message (for models trained without a system prompt).
     // Substituted last so placeholders inside the chat text are left alone.
     const messages = instruction.includes("{{text}}") ? [ {
