@@ -165,8 +165,9 @@ async function translateAi(text, target, key, ai) {
     const prompt = cfg.aiPrompt.trim() || self.TCT_AI_DEFAULTS.aiPrompt;
     // {{source}} = detected language name; text already in the target language is returned as is.
     let source = SOURCE_FALLBACK;
+    let code = null;
     if (prompt.includes("{{source}}")) {
-        const code = await detectLanguageCode(text);
+        code = await detectLanguageCode(text);
         if (code === target.toLowerCase().split("-")[0]) return {
             text: text,
             src: code
@@ -213,7 +214,7 @@ async function translateAi(text, target, key, ai) {
     if (!out) throw new Error("AI returned an empty response");
     return {
         text: out,
-        src: "auto"
+        src: code || "auto"
     };
 }
 
