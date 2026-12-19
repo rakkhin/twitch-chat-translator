@@ -80,24 +80,6 @@ async function translateDeepL(text, target, key) {
     };
 }
 
-const LANG_EN = {
-    ru: "Russian",
-    en: "English",
-    uk: "Ukrainian",
-    es: "Spanish",
-    de: "German",
-    fr: "French",
-    pt: "Portuguese",
-    pl: "Polish",
-    tr: "Turkish",
-    ja: "Japanese",
-    ko: "Korean",
-    zh: "Chinese",
-    it: "Italian",
-    nl: "Dutch",
-    ar: "Arabic"
-};
-
 // Ollama takes sampling params in "options" under its own names; these map the
 // OpenAI/vLLM-style names so one params JSON works for both APIs.
 const OLLAMA_OPTION_ALIASES = {
@@ -174,7 +156,7 @@ async function translateAi(text, target, key, ai) {
         };
         if (code) source = LANG_NAMES.of(code);
     }
-    const instruction = prompt.split("{{source}}").join(source).split("{{target}}").join(LANG_EN[target] || target);
+    const instruction = prompt.split("{{source}}").join(source).split("{{target}}").join(LANG_NAMES.of(target));
     // {{text}} in the prompt = single user message (for models trained without a system prompt).
     // Substituted last so placeholders inside the chat text are left alone.
     const messages = instruction.includes("{{text}}") ? [ {

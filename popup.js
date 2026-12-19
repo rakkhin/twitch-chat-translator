@@ -11,24 +11,6 @@ const DEFAULTS = {
 
 const I18N = window.TCT_I18N;
 
-const LANG_NAMES = {
-    ru: "Русский",
-    en: "English",
-    uk: "Українська",
-    es: "Español",
-    de: "Deutsch",
-    fr: "Français",
-    pt: "Português",
-    pl: "Polski",
-    tr: "Türkçe",
-    ja: "日本語",
-    ko: "한국어",
-    zh: "中文",
-    it: "Italiano",
-    nl: "Nederlands",
-    ar: "العربية"
-};
-
 const els = {
     uiLang: document.getElementById("uiLang"),
     enabled: document.getElementById("enabled"),
@@ -175,7 +157,9 @@ function showDetected(code) {
     lastDetectedCode = code || "";
     const prefix = I18N.t(uiLang, "chatLangPrefix");
     if (code) {
-        els.detected.textContent = prefix + (LANG_NAMES[code] || code);
+        els.detected.textContent = prefix + new Intl.DisplayNames([ uiLang ], {
+            type: "language"
+        }).of(code);
     } else {
         els.detected.textContent = prefix + I18N.t(uiLang, "notDetected");
     }
