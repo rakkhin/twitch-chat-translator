@@ -123,7 +123,7 @@ function openAiThinkingOff(base) {
 }
 
 // Used for {{source}} when Chrome cannot tell the language reliably (short lines, emotes).
-const SOURCE_FALLBACK = "its original language";
+const SOURCE_FALLBACK = "a foreign language";
 
 const LANG_NAMES = new Intl.DisplayNames([ "en" ], {
     type: "language"

@@ -72,7 +72,7 @@ Pick **Service → AI model**, then set:
 - **Translation language**: the existing "Translate to" selector; the prompt
   placeholder `{{target}}` becomes its English name (e.g. `Polish`).
   `{{source}}` becomes the language Chrome detects in the message (e.g. `German`), or
-  `its original language` when detection is unreliable (short lines, emotes). With `{{source}}` in
+  `a foreign language` when detection is unreliable (short lines, emotes). With `{{source}}` in
   the prompt, a message detected as already being in the target language is shown unchanged,
   without calling the model. Small models often fail to translate when they are not told the source.
 - **Prompt**: editable. By default it is sent as the system message and the chat text as the
