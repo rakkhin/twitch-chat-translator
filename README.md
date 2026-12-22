@@ -55,6 +55,8 @@ After changing the code, click the reload button on the extension card and reloa
 - **Interface language**: "Auto (browser)" or an explicit choice from 12 languages.
 - **Enable translation**: global toggle.
 - **Translate to**: target language.
+- **Don't translate these users**: usernames separated by commas, spaces or new lines. Their chat
+  messages stay as written. Applies to messages that arrive after the change.
 - **Service**: choice of provider. For Google Cloud, DeepL and AI a field for the API key appears
   (stored in `chrome.storage.sync`).
 

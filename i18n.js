@@ -16,6 +16,7 @@
     };
     const MESSAGES = {
         en: {
+            blockedUsers: "Don't translate these users",
             sectionIncoming: "Chat text translation",
             sectionOutgoing: "My messages translation",
             enableTranslation: "Enable translation",
@@ -50,6 +51,7 @@
             aiNoAccess: "Access to this URL was not granted"
         },
         ru: {
+            blockedUsers: "Не переводить этих пользователей",
             sectionIncoming: "Перевод текста чата",
             sectionOutgoing: "Перевод моих сообщений",
             enableTranslation: "Включить перевод",
@@ -71,6 +73,7 @@
             saved: "Сохранено"
         },
         uk: {
+            blockedUsers: "Не перекладати цих користувачів",
             sectionIncoming: "Переклад тексту чату",
             sectionOutgoing: "Переклад моїх повідомлень",
             enableTranslation: "Увімкнути переклад",
@@ -92,6 +95,7 @@
             saved: "Збережено"
         },
         es: {
+            blockedUsers: "No traducir a estos usuarios",
             sectionIncoming: "Traducción del texto del chat",
             sectionOutgoing: "Traducción de mis mensajes",
             enableTranslation: "Activar traducción",
@@ -113,6 +117,7 @@
             saved: "Guardado"
         },
         de: {
+            blockedUsers: "Diese Nutzer nicht übersetzen",
             sectionIncoming: "Übersetzung des Chat-Texts",
             sectionOutgoing: "Übersetzung meiner Nachrichten",
             enableTranslation: "Übersetzung aktivieren",
@@ -134,6 +139,7 @@
             saved: "Gespeichert"
         },
         fr: {
+            blockedUsers: "Ne pas traduire ces utilisateurs",
             sectionIncoming: "Traduction du texte du chat",
             sectionOutgoing: "Traduction de mes messages",
             enableTranslation: "Activer la traduction",
@@ -155,6 +161,7 @@
             saved: "Enregistré"
         },
         pt: {
+            blockedUsers: "Não traduzir estes usuários",
             sectionIncoming: "Tradução do texto do chat",
             sectionOutgoing: "Tradução das minhas mensagens",
             enableTranslation: "Ativar tradução",
@@ -176,6 +183,7 @@
             saved: "Salvo"
         },
         pl: {
+            blockedUsers: "Nie tłumacz tych użytkowników",
             sectionIncoming: "Tłumaczenie tekstu czatu",
             sectionOutgoing: "Tłumaczenie moich wiadomości",
             enableTranslation: "Włącz tłumaczenie",
@@ -197,6 +205,7 @@
             saved: "Zapisano"
         },
         tr: {
+            blockedUsers: "Bu kullanıcıları çevirme",
             sectionIncoming: "Sohbet metni çevirisi",
             sectionOutgoing: "Mesajlarımın çevirisi",
             enableTranslation: "Çeviriyi etkinleştir",
@@ -218,6 +227,7 @@
             saved: "Kaydedildi"
         },
         zh: {
+            blockedUsers: "不翻译这些用户",
             sectionIncoming: "聊天文本翻译",
             sectionOutgoing: "我的消息翻译",
             enableTranslation: "启用翻译",
@@ -239,6 +249,7 @@
             saved: "已保存"
         },
         ja: {
+            blockedUsers: "翻訳しないユーザー",
             sectionIncoming: "チャットテキストの翻訳",
             sectionOutgoing: "自分のメッセージの翻訳",
             enableTranslation: "翻訳を有効にする",
@@ -260,6 +271,7 @@
             saved: "保存しました"
         },
         ko: {
+            blockedUsers: "번역하지 않을 사용자",
             sectionIncoming: "채팅 텍스트 번역",
             sectionOutgoing: "내 메시지 번역",
             enableTranslation: "번역 사용",

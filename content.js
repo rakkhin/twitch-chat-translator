@@ -14,6 +14,7 @@ function init() {
         translateOutgoing: true,
         debugLog: false,
         outgoingTarget: "auto",
+        blockedUsers: "",
         ...self.TCT_AI_DEFAULTS
     };
     let settings = {
@@ -107,12 +108,27 @@ function init() {
     function debug(...args) {
         if (settings.debugLog) console.debug("[Twitch Chat Translator]", ...args);
     }
+    const AUTHOR_SELECTOR = [ '[data-a-target="chat-message-username"]', ".chat-author__display-name", ".seventv-chat-user-username" ].join(",");
+    let blockedUsers = new Set;
+    // Entries are separated by commas, spaces or newlines; a leading "@" is ignored.
+    function parseBlockedUsers(raw) {
+        return new Set(String(raw || "").toLowerCase().split(/[\s,]+/).map(name => name.replace(/^@/, "")).filter(Boolean));
+    }
+    // Checks both the login (data-a-user, or data-user with FrankerFaceZ) and the display name, which differ for localized names.
+    function isBlocked(msgEl) {
+        if (!blockedUsers.size) return false;
+        const line = msgEl.closest(MESSAGE_SELECTOR) || msgEl;
+        const author = line.querySelector(AUTHOR_SELECTOR);
+        const names = [ line.getAttribute("data-a-user"), line.getAttribute("data-user"), author && author.getAttribute("data-a-user"), author && author.textContent ];
+        return names.some(name => name && blockedUsers.has(name.trim().replace(/^@/, "").toLowerCase()));
+    }
     function processMessage(msgEl) {
         if (!msgEl || msgEl.nodeType !== 1) return;
         // Some chat renderers (e.g. FrankerFaceZ) have no body wrapper; use the message itself.
         const body = msgEl.matches && msgEl.matches(BODY_SELECTOR) && msgEl || msgEl.querySelector(BODY_SELECTOR) || msgEl;
         if (body.getAttribute(PROCESSED)) return;
         body.setAttribute(PROCESSED, "1");
+        if (isBlocked(msgEl)) return debug("skipped: blocked user", body.textContent.trim().slice(0, 80));
         const textEls = Array.from(body.querySelectorAll(TEXT_FRAGMENT_SELECTOR));
         let targets = textEls;
         if (targets.length === 0) {
@@ -360,11 +376,13 @@ function init() {
             ...DEFAULTS,
             ...stored
         };
+        blockedUsers = parseBlockedUsers(settings.blockedUsers);
     });
     chrome.storage.onChanged.addListener((changes, area) => {
         if (area !== "sync") return;
         for (const k in changes) {
             settings[k] = changes[k].newValue;
         }
+        blockedUsers = parseBlockedUsers(settings.blockedUsers);
     });
 }

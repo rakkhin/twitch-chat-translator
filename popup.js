@@ -6,6 +6,7 @@ const DEFAULTS = {
     translateOutgoing: true,
     debugLog: false,
     outgoingTarget: "auto",
+    blockedUsers: "",
     uiLang: "auto",
     ...self.TCT_AI_DEFAULTS
 };
@@ -19,6 +20,7 @@ const els = {
     debugLog: document.getElementById("debugLog"),
     outgoingTarget: document.getElementById("outgoingTarget"),
     target: document.getElementById("target"),
+    blockedUsers: document.getElementById("blockedUsers"),
     provider: document.getElementById("provider"),
     apiKey: document.getElementById("apiKey"),
     keyRow: document.getElementById("keyRow"),
@@ -146,6 +148,7 @@ function save() {
         debugLog: els.debugLog.checked,
         outgoingTarget: els.outgoingTarget.value,
         target: els.target.value,
+        blockedUsers: els.blockedUsers.value,
         provider: els.provider.value,
         apiKey: els.apiKey.value.trim(),
         ...aiFromForm()
@@ -176,6 +179,7 @@ chrome.storage.sync.get(DEFAULTS, s => {
     els.debugLog.checked = s.debugLog;
     els.outgoingTarget.value = s.outgoingTarget;
     els.target.value = s.target;
+    els.blockedUsers.value = s.blockedUsers;
     els.provider.value = s.provider;
     els.apiKey.value = s.apiKey || "";
     els.aiApi.value = s.aiApi;
@@ -235,7 +239,7 @@ function saveSoon() {
     saveTimer = setTimeout(save, 300);
 }
 
-for (const el of [ els.aiBaseUrl, els.aiModel, els.aiKeepAlive, els.aiPrompt, els.aiParams ]) {
+for (const el of [ els.aiBaseUrl, els.aiModel, els.aiKeepAlive, els.aiPrompt, els.aiParams, els.blockedUsers ]) {
     el.addEventListener("input", saveSoon);
     el.addEventListener("change", save);
 }

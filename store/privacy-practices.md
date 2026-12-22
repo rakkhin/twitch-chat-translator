@@ -21,7 +21,7 @@
 
 ### `storage`
 > Used to save the user's settings locally: target language, interface
-> language, selected translation provider, the user's optional API key, and
+> language, selected translation provider, the user's optional API key, blocked usernames, and
 > the last detected chat language. No data is sent to the developer; it is
 > stored only in the browser via chrome.storage.
 
