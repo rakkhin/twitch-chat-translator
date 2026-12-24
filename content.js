@@ -15,6 +15,8 @@ function init() {
         debugLog: false,
         outgoingTarget: "auto",
         blockedUsers: "",
+        channelList: "",
+        channelAllowlist: false,
         ...self.TCT_AI_DEFAULTS
     };
     let settings = {
@@ -110,8 +112,9 @@ function init() {
     }
     const AUTHOR_SELECTOR = [ '[data-a-target="chat-message-username"]', ".chat-author__display-name", ".seventv-chat-user-username" ].join(",");
     let blockedUsers = new Set;
+    let channelList = new Set;
     // Entries are separated by commas, spaces or newlines; a leading "@" is ignored.
-    function parseBlockedUsers(raw) {
+    function parseNameList(raw) {
         return new Set(String(raw || "").toLowerCase().split(/[\s,]+/).map(name => name.replace(/^@/, "")).filter(Boolean));
     }
     // Checks both the login (data-a-user, or data-user with FrankerFaceZ) and the display name, which differ for localized names.
@@ -121,6 +124,26 @@ function init() {
         const author = line.querySelector(AUTHOR_SELECTOR);
         const names = [ line.getAttribute("data-a-user"), line.getAttribute("data-user"), author && author.getAttribute("data-a-user"), author && author.textContent ];
         return names.some(name => name && blockedUsers.has(name.trim().replace(/^@/, "").toLowerCase()));
+    }
+    // The channel comes from the URL: /name, /popout/name/chat, /popout/moderator/name, /moderator/name, /embed/name/chat.
+    // VOD pages (/videos/123) don't carry it, so it is read from the channel link in the header below the player.
+    function currentChannel() {
+        const parts = location.pathname.toLowerCase().split("/").filter(Boolean);
+        while ([ "popout", "moderator", "embed" ].includes(parts[0])) parts.shift();
+        if (parts[0] !== "videos") return parts[0] || "";
+        const link = document.querySelector(".channel-info-content .metadata-layout__support a[href]");
+        return link ? new URL(link.href).pathname.split("/")[1].toLowerCase() : "";
+    }
+    // Evaluated on every use: Twitch switches channels without reloading the page.
+    function isTranslationActive() {
+        if (!settings.enabled) return false;
+        const channel = currentChannel();
+        // As an allowlist, an empty list or a not yet known channel means no translation.
+        if (settings.channelAllowlist) return channelList.has(channel);
+        if (!channelList.size) return true;
+        // A VOD header can render after its chat: wait until the channel is known. The periodic scan picks the messages up.
+        if (!channel && location.pathname.startsWith("/videos/")) return false;
+        return !channelList.has(channel);
     }
     function processMessage(msgEl) {
         if (!msgEl || msgEl.nodeType !== 1) return;
@@ -184,7 +207,7 @@ function init() {
         tooltip.style.top = (above >= 4 ? above : r.bottom + 4) + "px";
     });
     function scan(root) {
-        if (!settings.enabled || !root || !root.querySelectorAll) return;
+        if (!isTranslationActive() || !root || !root.querySelectorAll) return;
         root.querySelectorAll(MESSAGE_SELECTOR).forEach(processMessage);
     }
     let observer = null;
@@ -206,7 +229,7 @@ function init() {
         attachedContainer = container;
         resetLangDetection();
         observer = new MutationObserver(mutations => {
-            if (!settings.enabled) return;
+            if (!isTranslationActive()) return;
             for (const m of mutations) {
                 m.addedNodes.forEach(node => {
                     if (node.nodeType !== 1) return;
@@ -342,7 +365,7 @@ function init() {
     }
     document.addEventListener("keydown", e => {
         if (programmaticSend) return;
-        if (!settings.enabled) return;
+        if (!isTranslationActive()) return;
         // Alt+Enter: send the text as typed, without translating.
         if (e.key === "Enter" && e.altKey && !e.ctrlKey && !e.shiftKey && !e.metaKey && !e.isComposing) {
             const raw = findEditableFrom(e.target);
@@ -376,13 +399,15 @@ function init() {
             ...DEFAULTS,
             ...stored
         };
-        blockedUsers = parseBlockedUsers(settings.blockedUsers);
+        blockedUsers = parseNameList(settings.blockedUsers);
+        channelList = parseNameList(settings.channelList);
     });
     chrome.storage.onChanged.addListener((changes, area) => {
         if (area !== "sync") return;
         for (const k in changes) {
             settings[k] = changes[k].newValue;
         }
-        blockedUsers = parseBlockedUsers(settings.blockedUsers);
+        blockedUsers = parseNameList(settings.blockedUsers);
+        channelList = parseNameList(settings.channelList);
     });
 }

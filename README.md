@@ -57,6 +57,11 @@ After changing the code, click the reload button on the extension card and reloa
 - **Translate to**: target language.
 - **Don't translate these users**: usernames separated by commas, spaces or new lines. Their chat
   messages stay as written. Applies to messages that arrive after the change.
+- **Disable translation on these channels**: channel names (as in the URL), separated the same
+  way. On those channels nothing is translated, neither chat nor your own messages. On VOD pages
+  (`/videos/…`) the channel is read from the header below the player.
+- **Use channel list as allowlist**: reverses the list above, so translation works only on the
+  listed channels. With an empty list nothing is translated.
 - **Service**: choice of provider. For Google Cloud, DeepL and AI a field for the API key appears
   (stored in `chrome.storage.sync`).
 

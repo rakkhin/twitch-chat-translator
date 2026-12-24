@@ -12,7 +12,7 @@ handles and how.
   translation in place.
 - Optionally translates the messages you type before you send them.
 - Stores your settings (target language, interface language, translation
-  provider, optional API key, blocked usernames, last detected chat language) locally in your
+  provider, optional API key, blocked usernames and channel names, last detected chat language) locally in your
   browser.
 
 ## Data we collect

@@ -7,6 +7,8 @@ const DEFAULTS = {
     debugLog: false,
     outgoingTarget: "auto",
     blockedUsers: "",
+    channelList: "",
+    channelAllowlist: false,
     uiLang: "auto",
     ...self.TCT_AI_DEFAULTS
 };
@@ -21,6 +23,9 @@ const els = {
     outgoingTarget: document.getElementById("outgoingTarget"),
     target: document.getElementById("target"),
     blockedUsers: document.getElementById("blockedUsers"),
+    channelList: document.getElementById("channelList"),
+    channelListLabel: document.getElementById("channelListLabel"),
+    channelAllowlist: document.getElementById("channelAllowlist"),
     provider: document.getElementById("provider"),
     apiKey: document.getElementById("apiKey"),
     keyRow: document.getElementById("keyRow"),
@@ -50,8 +55,15 @@ for (const [code, name] of Object.entries(I18N.UI_LANGS)) {
     els.uiLang.appendChild(opt);
 }
 
+// The list label says what the list does in the current mode.
+function updateChannelListLabel() {
+    els.channelListLabel.dataset.i18n = els.channelAllowlist.checked ? "allowedChannels" : "blockedChannels";
+    els.channelListLabel.textContent = I18N.t(uiLang, els.channelListLabel.dataset.i18n);
+}
+
 function applyI18n() {
     document.documentElement.lang = uiLang;
+    updateChannelListLabel();
     document.querySelectorAll("[data-i18n]").forEach(el => {
         el.textContent = I18N.t(uiLang, el.getAttribute("data-i18n"));
     });
@@ -149,6 +161,8 @@ function save() {
         outgoingTarget: els.outgoingTarget.value,
         target: els.target.value,
         blockedUsers: els.blockedUsers.value,
+        channelList: els.channelList.value,
+        channelAllowlist: els.channelAllowlist.checked,
         provider: els.provider.value,
         apiKey: els.apiKey.value.trim(),
         ...aiFromForm()
@@ -180,6 +194,8 @@ chrome.storage.sync.get(DEFAULTS, s => {
     els.outgoingTarget.value = s.outgoingTarget;
     els.target.value = s.target;
     els.blockedUsers.value = s.blockedUsers;
+    els.channelList.value = s.channelList;
+    els.channelAllowlist.checked = s.channelAllowlist;
     els.provider.value = s.provider;
     els.apiKey.value = s.apiKey || "";
     els.aiApi.value = s.aiApi;
@@ -212,6 +228,11 @@ els.uiLang.addEventListener("change", () => {
 
 els.enabled.addEventListener("change", save);
 
+els.channelAllowlist.addEventListener("change", () => {
+    updateChannelListLabel();
+    save();
+});
+
 els.translateOutgoing.addEventListener("change", save);
 
 els.debugLog.addEventListener("change", save);
@@ -239,7 +260,7 @@ function saveSoon() {
     saveTimer = setTimeout(save, 300);
 }
 
-for (const el of [ els.aiBaseUrl, els.aiModel, els.aiKeepAlive, els.aiPrompt, els.aiParams, els.blockedUsers ]) {
+for (const el of [ els.aiBaseUrl, els.aiModel, els.aiKeepAlive, els.aiPrompt, els.aiParams, els.blockedUsers, els.channelList ]) {
     el.addEventListener("input", saveSoon);
     el.addEventListener("change", save);
 }

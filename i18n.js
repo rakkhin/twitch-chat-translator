@@ -16,6 +16,9 @@
     };
     const MESSAGES = {
         en: {
+            channelAllowlist: "Use channel list as allowlist",
+            allowedChannels: "Translate only on these channels",
+            blockedChannels: "Disable translation on these channels",
             blockedUsers: "Don't translate these users",
             sectionIncoming: "Chat text translation",
             sectionOutgoing: "My messages translation",
@@ -51,6 +54,9 @@
             aiNoAccess: "Access to this URL was not granted"
         },
         ru: {
+            channelAllowlist: "Список каналов как белый список",
+            allowedChannels: "Переводить только на этих каналах",
+            blockedChannels: "Отключить перевод на этих каналах",
             blockedUsers: "Не переводить этих пользователей",
             sectionIncoming: "Перевод текста чата",
             sectionOutgoing: "Перевод моих сообщений",
@@ -73,6 +79,9 @@
             saved: "Сохранено"
         },
         uk: {
+            channelAllowlist: "Список каналів як білий список",
+            allowedChannels: "Перекладати лише на цих каналах",
+            blockedChannels: "Вимкнути переклад на цих каналах",
             blockedUsers: "Не перекладати цих користувачів",
             sectionIncoming: "Переклад тексту чату",
             sectionOutgoing: "Переклад моїх повідомлень",
@@ -95,6 +104,9 @@
             saved: "Збережено"
         },
         es: {
+            channelAllowlist: "Usar la lista de canales como lista de permitidos",
+            allowedChannels: "Traducir solo en estos canales",
+            blockedChannels: "Desactivar la traducción en estos canales",
             blockedUsers: "No traducir a estos usuarios",
             sectionIncoming: "Traducción del texto del chat",
             sectionOutgoing: "Traducción de mis mensajes",
@@ -117,6 +129,9 @@
             saved: "Guardado"
         },
         de: {
+            channelAllowlist: "Kanalliste als Positivliste verwenden",
+            allowedChannels: "Nur auf diesen Kanälen übersetzen",
+            blockedChannels: "Übersetzung auf diesen Kanälen deaktivieren",
             blockedUsers: "Diese Nutzer nicht übersetzen",
             sectionIncoming: "Übersetzung des Chat-Texts",
             sectionOutgoing: "Übersetzung meiner Nachrichten",
@@ -139,6 +154,9 @@
             saved: "Gespeichert"
         },
         fr: {
+            channelAllowlist: "Utiliser la liste des chaînes comme liste d'autorisation",
+            allowedChannels: "Traduire uniquement sur ces chaînes",
+            blockedChannels: "Désactiver la traduction sur ces chaînes",
             blockedUsers: "Ne pas traduire ces utilisateurs",
             sectionIncoming: "Traduction du texte du chat",
             sectionOutgoing: "Traduction de mes messages",
@@ -161,6 +179,9 @@
             saved: "Enregistré"
         },
         pt: {
+            channelAllowlist: "Usar a lista de canais como lista de permissões",
+            allowedChannels: "Traduzir somente nestes canais",
+            blockedChannels: "Desativar a tradução nestes canais",
             blockedUsers: "Não traduzir estes usuários",
             sectionIncoming: "Tradução do texto do chat",
             sectionOutgoing: "Tradução das minhas mensagens",
@@ -183,6 +204,9 @@
             saved: "Salvo"
         },
         pl: {
+            channelAllowlist: "Traktuj listę kanałów jako listę dozwolonych",
+            allowedChannels: "Tłumacz tylko na tych kanałach",
+            blockedChannels: "Wyłącz tłumaczenie na tych kanałach",
             blockedUsers: "Nie tłumacz tych użytkowników",
             sectionIncoming: "Tłumaczenie tekstu czatu",
             sectionOutgoing: "Tłumaczenie moich wiadomości",
@@ -205,6 +229,9 @@
             saved: "Zapisano"
         },
         tr: {
+            channelAllowlist: "Kanal listesini izin listesi olarak kullan",
+            allowedChannels: "Yalnızca bu kanallarda çevir",
+            blockedChannels: "Bu kanallarda çeviriyi kapat",
             blockedUsers: "Bu kullanıcıları çevirme",
             sectionIncoming: "Sohbet metni çevirisi",
             sectionOutgoing: "Mesajlarımın çevirisi",
@@ -227,6 +254,9 @@
             saved: "Kaydedildi"
         },
         zh: {
+            channelAllowlist: "将频道列表用作白名单",
+            allowedChannels: "仅在这些频道翻译",
+            blockedChannels: "在这些频道停用翻译",
             blockedUsers: "不翻译这些用户",
             sectionIncoming: "聊天文本翻译",
             sectionOutgoing: "我的消息翻译",
@@ -249,6 +279,9 @@
             saved: "已保存"
         },
         ja: {
+            channelAllowlist: "チャンネルリストを許可リストとして使う",
+            allowedChannels: "翻訳するチャンネル（これ以外は無効）",
+            blockedChannels: "翻訳を無効にするチャンネル",
             blockedUsers: "翻訳しないユーザー",
             sectionIncoming: "チャットテキストの翻訳",
             sectionOutgoing: "自分のメッセージの翻訳",
@@ -271,6 +304,9 @@
             saved: "保存しました"
         },
         ko: {
+            channelAllowlist: "채널 목록을 허용 목록으로 사용",
+            allowedChannels: "이 채널에서만 번역",
+            blockedChannels: "번역을 끌 채널",
             blockedUsers: "번역하지 않을 사용자",
             sectionIncoming: "채팅 텍스트 번역",
             sectionOutgoing: "내 메시지 번역",
